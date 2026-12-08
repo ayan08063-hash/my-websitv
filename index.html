@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Academy | Learn and Grow</title>
+<meta name="description" content="Welcome to BrightPath Academy. Discover courses, creative learning and student opportunities.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#263451;background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000c}
+.logo{font-size:23px;font-weight:900;color:#4569ed}
+.logo span{color:#ff984e}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:#37445e;text-decoration:none;font-size:14px;font-weight:bold}
+button,.btn{border:0;background:#5069e8;color:white;padding:12px 19px;border-radius:9px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#344fcb}
+.hero{background:linear-gradient(120deg,#eef0ff,#fff0e8,#fff9db);padding:75px 7%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,65px);line-height:1.1;color:#253251;margin:18px 0}
+.hero h1 span{color:#f18c48}
+.hero p{color:#68748a;line-height:1.8;margin-bottom:25px}
+.art{background:linear-gradient(140deg,#9475ed,#668df2);border-radius:30px;min-height:270px;display:grid;place-items:center;font-size:110px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:32px}
+.heading h2{font-size:34px;margin:12px 0;color:#263451}
+.heading p{color:#78849a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 6%;gap:15px}
+.stat{text-align:center;background:#f1f3ff;padding:20px;border-radius:14px}
+.stat strong{display:block;color:#5269e7;font-size:28px}
+.stat span{font-size:13px;color:#68748a}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid #e9edf4;border-radius:16px;overflow:hidden;transition:.3s;background:white}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 25px #00000012}
+.course-img{height:120px;display:grid;place-items:center;font-size:55px}
+.card-content{padding:18px}
+.card h3{margin-bottom:10px}
+.card p{color:#78849a;font-size:13px;line-height:1.6;margin-bottom:12px}
+.price{color:#5269e7;font-weight:bold;margin-bottom:12px}
+.about{background:#f5f3ff;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about-art{font-size:100px;text-align:center;background:#ffe2b4;border-radius:22px;padding:40px}
+.about p{color:#68748a;line-height:1.8;margin:15px 0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery div{height:130px;border-radius:15px;display:grid;place-items:center;font-size:45px}
+.portal{background:#f6f7ff}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{padding:25px;border-radius:17px;background:#eaf0ff}
+.panel h3{margin:10px 0}
+.panel p{color:#78849a;font-size:13px;line-height:1.7;margin-bottom:15px}
+.paypanel{background:#fff0df}
+.contact{background:#f2f5ff}
+form{max-width:520px;margin:auto}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #dce2ed;border-radius:9px;font:inherit}
+textarea{height:110px}
+.form-status{color:#26855e;font-size:13px;margin-top:10px}
+footer{background:#253452;color:white;padding:30px 6%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;padding:25px;border-radius:18px;width:100%;max-width:400px}
+.modal-box h2{margin-bottom:15px}
+.close{float:right;background:#eee;color:#333;padding:7px 12px}
+@media(max-width:700px){
+nav{gap:9px}nav a{font-size:11px}
+.hero{grid-template-columns:1fr;padding:45px 6%}
+.hero h1{font-size:43px}
+.courses{grid-template-columns:1fr 1fr}
+.about{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.panels{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+nav a:nth-child(2),nav a:nth-child(3){display:none}
+.courses{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BrightPath<span>✦</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button onclick="openLogin()">Login</button>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<p>✦ LEARN • EXPLORE • ACHIEVE</p>
+<h1>Little Steps,<br><span>Big Dreams!</span></h1>
+<p>Welcome to BrightPath Academy! A place where curious minds grow, creativity shines and every student can achieve their dreams.</p>
+<a href="#courses" class="btn">Explore Courses →</a>
+<a href="#contact" class="btn" style="background:#ff984e">Contact Us</a>
+</div>
+<div class="art">🎓</div>
+</div>
+
+<div class="stats">
+<div class="stat"><strong>500+</strong><span>Happy Students</span></div>
+<div class="stat"><strong>25+</strong><span>Expert Teachers</span></div>
+<div class="stat"><strong>15+</strong><span>Programs</span></div>
+</div>
+
+<section id="courses">
+<div class="heading">
+<h2>Our Popular Courses</h2>
+<p>Discover your passion and learn something amazing.</p>
+</div>
+<div class="courses" id="course-list"></div>
+</section>
+
+<section class="about" id="about">
+<div class="about-art">👩‍🎓📚</div>
+<div>
+<h2>A Place Where Every Child Shines</h2>
+<p>At BrightPath Academy, we believe education is more than textbooks. We encourage creativity, confidence, kindness and lifelong learning.</p>
+<p>Our mission is to provide an inspiring and supportive environment for every learner.</p>
+<a href="#contact" class="btn">Join Our School →</a>
+</div>
+</section>
+
+<section id="gallery">
+<div class="heading">
+<h2>Our School Gallery</h2>
+<p>Learning, friendship and unforgettable memories.</p>
+</div>
+<div class="gallery">
+<div style="background:#fff0dc">🎨</div>
+<div style="background:#e9efff">📚</div>
+<div style="background:#e7f8ee">⚽</div>
+<div style="background:#f9eaff">🔬</div>
+<div style="background:#e5f7ff">🎭</div>
+<div style="background:#fff0f0">🏆</div>
+<div style="background:#fff8d9">🎵</div>
+<div style="background:#e9edff">🧩</div>
+</div>
+</section>
+
+<section class="portal">
+<div class="heading">
+<h2>Student & Parent Portal</h2>
+<p>Manage your learning and school fee information.</p>
+</div>
+<div class="panels">
+<div class="panel">
+<h3>👩‍🎓 Student Login</h3>
+<p>Access your student account and school information.</p>
+<button onclick="openLogin()">Login / Sign Up</button>
+</div>
+<div class="panel paypanel">
+<h3>💳 Online Fee Payment</h3>
+<p>Choose a course and prepare a fee payment request.</p>
+<button onclick="openPayment()">Pay Fees</button>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="heading">
+<h2>Contact BrightPath Academy</h2>
+<p>Have questions? Send us a message!</p>
+</div>
+<form id="contactForm">
+<input required placeholder="Your full name" id="contactName">
+<input required type="email" placeholder="Your email">
+<input placeholder="Your phone number">
+<select>
+<option>General enquiry</option>
+<option>Admissions</option>
+<option>Course information</option>
+<option>Fee information</option>
+</select>
+<textarea required placeholder="Write your message"></textarea>
+<button type="submit">Send Message →</button>
+<div class="form-status" id="contactStatus"></div>
+</form>
+</section>
+
+<footer>
+<div><strong>BrightPath✦ Academy</strong></div>
+<div>Learning Today, Leading Tomorrow.</div>
+<div>© 2026 BrightPath Academy</div>
+</footer>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="closeModals()">✕</button>
+<h2 id="loginTitle">Welcome Back! 👋</h2>
+<form id="loginForm">
+<input id="fullName" placeholder="Full name" style="display:none">
+<input required type="email" placeholder="Email address">
+<input required type="password" placeholder="Password">
+<button type="submit" id="loginSubmit">Login</button>
+<p class="form-status" id="loginStatus"></p>
+</form>
+<button onclick="switchMode()" style="margin-top:12px">Create an account / Login</button>
+</div>
+</div>
+
+<div class="modal" id="paymentModal">
+<div class="modal-box">
+<button class="close" onclick="closeModals()">✕</button>
+<h2>School Fee Payment 💳</h2>
+<form id="paymentForm">
+<input required placeholder="Student name">
+<select id="paymentCourse"></select>
+<select>
+<option>Bank transfer</option>
+<option>JazzCash</option>
+<option>EasyPaisa</option>
+<option>Debit / Credit Card</option>
+</select>
+<button type="submit">Continue to Payment</button>
+<p class="form-status" id="paymentStatus">Demo only. A payment gateway is required for real transactions.</p>
+</form>
+</div>
+</div>
+
+<script>
+const courses=[
+{name:"Mathematics",icon:"🔢",color:"#fff0dc",price:3000,description:"Numbers, logic and problem-solving."},
+{name:"Science",icon:"🔬",color:"#e7f5ff",price:3500,description:"Explore the wonders of our world."},
+{name:"Computer Skills",icon:"💻",color:"#f4eaff",price:4000,description:"Build digital skills and creativity."},
+{name:"English",icon:"📖",color:"#e8f9ef",price:2500,description:"Reading, writing and communication."},
+{name:"Art & Creativity",icon:"🎨",color:"#fff0f4",price:2000,description:"Imagine, create and express yourself."},
+{name:"Social Studies",icon:"🌍",color:"#fff7d9",price:2500,description:"Discover history and culture."}
+];
+
+const courseList=document.getElementById("course-list");
+const paymentCourse=document.getElementById("paymentCourse");
+
+courses.forEach(course=>{
+courseList.innerHTML+=`
+<div class="card">
+<div class="course-img" style="background:${course.color}">${course.icon}</div>
+<div class="card-content">
+<h3>${course.name}</h3>
+<p>${course.description}</p>
+<div class="price">PKR ${course.price.toLocaleString()} / month</div>
+<button onclick="enroll('${course.name}')">Enroll Now</button>
+</div></div>`;
+paymentCourse.innerHTML+=`<option value="${course.name}">${course.name} - PKR ${course.price.toLocaleString()}</option>`;
+});
+
+function enroll(name){
+paymentCourse.value=name;
+openPayment();
+}
+
+function openLogin(){
+document.getElementById("loginModal").classList.add("show");
+}
+
+function openPayment(){
+document.getElementById("paymentModal").classList.add("show");
+}
+
+function closeModals(){
+document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));
+}
+
+let signup=false;
+function switchMode(){
+signup=!signup;
+document.getElementById("fullName").style.display=signup?"block":"none";
+document.getElementById("fullName").required=signup;
+document.getElementById("loginTitle").textContent=signup?"Create Your Account":"Welcome Back!";
+document.getElementById("loginSubmit").textContent=signup?"Sign Up":"Login";
+document.getElementById("loginStatus").textContent="";
+}
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+e.preventDefault();
+document.getElementById("loginStatus").textContent="Demo only. Connect a secure authentication service for real student accounts.";
+});
+
+document.getElementById("paymentForm").addEventListener("submit",e=>{
+e.preventDefault();
+document.getElementById("paymentStatus").textContent="Payment request prepared. Connect a payment provider to receive actual payments.";
+});
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+e.preventDefault();
+document.getElementById("contactStatus").textContent="Thank you "+document.getElementById("contactName").value+"! Connect an email service to receive this message.";
+e.target.reset();
+});
+</script>
+</body>
+</html>
